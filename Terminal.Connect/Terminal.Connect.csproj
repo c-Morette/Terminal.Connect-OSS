@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- WinExe = aplicativo de janela (sem aquela janela preta de console atras). -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- Liga o WPF neste projeto. -->
+    <UseWPF>true</UseWPF>
+    <!-- Mantenho o estilo classico: usings no topo de cada arquivo, sem os '?' do nullable. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+
+    <!-- Icone do programa (a "correntinha" de conexao) que aparece no .exe e na barra de tarefas. -->
+    <ApplicationIcon>app.ico</ApplicationIcon>
+
+    <!-- Informacoes que aparecem em "Propriedades" do .exe (versao, autor, etc.). -->
+    <Version>1.0.3</Version>
+    <FileVersion>1.0.3.0</FileVersion>
+    <AssemblyVersion>1.0.3.0</AssemblyVersion>
+    <Product>Terminal.Connect</Product>
+    <Authors>Carlos Morette Filho</Authors>
+    <Company>c-Morette</Company>
+    <Description>Gerenciador de acessos remotos via TeamViewer - pastas/pessoas em arvore.</Description>
+    <Copyright>Copyright (c) Carlos Morette Filho</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WPF-UI (Lepoco): da a cara "Fluent" moderna, janela com cantos, tema escuro e icones. -->
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- A fonte manuscrita vai embutida dentro do .exe ("Resource" = entra dentro do programa).
+         Uso a Excalifont (v2 da Virgil, mais legivel). Deixo a Virgil no disco caso queira comparar. -->
+    <Resource Include="Fonts\Excalifont-Regular.ttf" />
+    <!-- O icone tambem entra embutido, pra a janela poder usa-lo (barra de tarefas / cabecalho). -->
+    <Resource Include="app.ico" />
+  </ItemGroup>
+
+</Project>

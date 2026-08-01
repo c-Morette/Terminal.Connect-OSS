@@ -1,0 +1,113 @@
+<ui:FluentWindow x:Class="Terminal.Connect.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 Title="Terminal.Connect"
+                 Icon="pack://application:,,,/app.ico"
+                 Width="900" Height="600"
+                 MinWidth="620" MinHeight="420"
+                 WindowBackdropType="None"
+                 Background="#0A0A0A"
+                 WindowCornerPreference="Round"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowStartupLocation="CenterScreen"
+                 FontFamily="{StaticResource AppFont}"
+                 FontSize="15"
+                 KeyDown="Janela_KeyDown">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <!-- barra de titulo -->
+            <RowDefinition Height="Auto" />
+            <!-- filtro + botoes de acao -->
+            <RowDefinition Height="*" />
+            <!-- a arvore ocupa o resto -->
+        </Grid.RowDefinitions>
+
+        <!-- Barra de titulo do Windows (arrastar/minimizar/fechar), feita pelo WPF-UI. -->
+        <ui:TitleBar Grid.Row="0" Title="Terminal.Connect">
+            <ui:TitleBar.Icon>
+                <ui:SymbolIcon Symbol="Link24" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <!-- Linha com o filtro (esquerda) e os 4 botoes de acao (direita).
+             Defini Height=36 na caixa e nos botoes pra a barra ficar mais fina e tudo alinhado. -->
+        <Grid Grid.Row="1" Margin="12,2,12,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Caixa de filtro com a lupa dentro. O PlaceholderText e o texto cinza de dica. -->
+            <ui:TextBox Grid.Column="0"
+                        x:Name="Filtro"
+                        Height="36"
+                        VerticalContentAlignment="Center"
+                        PlaceholderText="Filtre Pasta, IP, Nome"
+                        TextChanged="Filtro_TextChanged">
+                <ui:TextBox.Icon>
+                    <ui:SymbolIcon Symbol="Search24" />
+                </ui:TextBox.Icon>
+            </ui:TextBox>
+
+            <!-- Os 4 botoes de acao, na mesma ordem do desenho: conectar, editar, nova pasta, nova pessoa. -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                <ui:Button x:Name="BtnConectar" Appearance="Secondary" Width="36" Height="36" Margin="4,0,0,0"
+                           ToolTip="Conectar (TeamViewer)" Click="BtnConectar_Click">
+                    <ui:Button.Icon>
+                        <ui:SymbolIcon Symbol="Organization24" />
+                    </ui:Button.Icon>
+                </ui:Button>
+
+                <ui:Button x:Name="BtnEditar" Appearance="Secondary" Width="36" Height="36" Margin="4,0,0,0"
+                           ToolTip="Editar nome (pasta ou pessoa)" Click="BtnEditar_Click">
+                    <ui:Button.Icon>
+                        <ui:SymbolIcon Symbol="Edit24" />
+                    </ui:Button.Icon>
+                </ui:Button>
+
+                <ui:Button x:Name="BtnNovaPasta" Appearance="Secondary" Width="36" Height="36" Margin="4,0,0,0"
+                           ToolTip="Nova pasta" Click="BtnNovaPasta_Click">
+                    <ui:Button.Icon>
+                        <ui:SymbolIcon Symbol="FolderAdd24" />
+                    </ui:Button.Icon>
+                </ui:Button>
+
+                <ui:Button x:Name="BtnNovaPessoa" Appearance="Secondary" Width="36" Height="36" Margin="4,0,0,0"
+                           ToolTip="Nova pessoa" Click="BtnNovaPessoa_Click">
+                    <ui:Button.Icon>
+                        <ui:SymbolIcon Symbol="PersonAdd24" />
+                    </ui:Button.Icon>
+                </ui:Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- A arvore de pastas e pessoas. Herda a fonte Virgil da janela. Populo ela pelo codigo.
+             MouseDoubleClick: duplo-clique numa pessoa conecta direto.
+             PreviewMouseRightButtonDown: seleciona o item onde cliquei com o botao direito
+             (pra o menu do botao direito agir no item certo). -->
+        <TreeView Grid.Row="2"
+                  x:Name="Arvore"
+                  Margin="12,0,12,12"
+                  Background="Transparent"
+                  BorderThickness="0"
+                  MouseDoubleClick="Arvore_MouseDoubleClick"
+                  PreviewMouseRightButtonDown="Arvore_PreviewMouseRightButtonDown"
+                  PreviewMouseLeftButtonDown="Arvore_PreviewMouseLeftButtonDown">
+            <TreeView.ContextMenu>
+                <ContextMenu FontFamily="{StaticResource AppFont}">
+                    <MenuItem Header="Nova pasta aqui" Click="Menu_NovaPasta_Click" />
+                    <MenuItem Header="Nova pessoa aqui" Click="Menu_NovaPessoa_Click" />
+                    <Separator />
+                    <MenuItem Header="Conectar" Click="Menu_Conectar_Click" />
+                    <MenuItem Header="Editar" Click="Menu_Editar_Click" />
+                    <MenuItem Header="Mover pra outra pasta" Click="Menu_Mover_Click" />
+                    <Separator />
+                    <MenuItem Header="Excluir" Click="Menu_Excluir_Click" />
+                </ContextMenu>
+            </TreeView.ContextMenu>
+        </TreeView>
+    </Grid>
+</ui:FluentWindow>

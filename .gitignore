@@ -1,0 +1,25 @@
+# --- Build do .NET ---
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Pp]ublish/
+
+# --- Visual Studio ---
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# --- Dados locais do app (CONTEM SENHAS - nunca versionar) ---
+dados.json
+dados.backup.json
+dados.*.json
+
+# --- Config local de ferramentas ---
+.claude/
+
+# --- Diversos ---
+*.log
+Thumbs.db
+.DS_Store
